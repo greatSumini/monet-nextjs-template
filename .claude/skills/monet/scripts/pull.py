@@ -88,6 +88,9 @@ def save_component(code_data, output_path=None, custom_name=None):
         print("Error: No code found in response", file=sys.stderr)
         sys.exit(1)
 
+    # Remove font.css import line
+    code = re.sub(r'^\s*import\s+["\']\.\/font\.css["\']\s*;?\s*$', '', code, flags=re.MULTILINE)
+
     # Find project root by searching for package.json
     project_root = find_project_root()
 

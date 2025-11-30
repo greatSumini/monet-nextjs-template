@@ -13,10 +13,7 @@ const siteConfigSchema = z.object({
     github: z.string().url(),
     email: z.string().email(),
   }),
-  pricing: z.object({
-    pro: z.string().url(),
-    team: z.string().url(),
-  }),
+  pricing: z.object({}),
   stats: z.object({}),
 });
 
