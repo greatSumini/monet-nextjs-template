@@ -43,6 +43,42 @@ def sanitize_filename(name):
     return name.strip('-')
 
 
+def find_project_root(start_path=None, max_depth=10):
+    """
+    Find project root by searching for package.json.
+    Starts from start_path and moves up the directory tree.
+
+    Args:
+        start_path: Starting directory (defaults to script location)
+        max_depth: Maximum number of parent directories to check
+
+    Returns:
+        Absolute path to project root
+
+    Raises:
+        SystemExit: If package.json is not found within max_depth
+    """
+    if start_path is None:
+        start_path = os.path.dirname(os.path.abspath(__file__))
+
+    current_path = os.path.abspath(start_path)
+
+    for _ in range(max_depth):
+        package_json_path = os.path.join(current_path, "package.json")
+        if os.path.isfile(package_json_path):
+            return current_path
+
+        parent_path = os.path.dirname(current_path)
+        if parent_path == current_path:
+            # Reached filesystem root
+            break
+        current_path = parent_path
+
+    print(f"Error: Could not find package.json within {max_depth} parent directories", file=sys.stderr)
+    print("Make sure you're running this script from within a Node.js project", file=sys.stderr)
+    sys.exit(1)
+
+
 def save_component(code_data, output_path=None, custom_name=None):
     """Save component code to file."""
     component_id = code_data.get("component_id")
@@ -52,6 +88,9 @@ def save_component(code_data, output_path=None, custom_name=None):
         print("Error: No code found in response", file=sys.stderr)
         sys.exit(1)
 
+    # Find project root by searching for package.json
+    project_root = find_project_root()
+
     # Determine file name
     if custom_name:
         filename = f"{sanitize_filename(custom_name)}.tsx"
@@ -60,10 +99,14 @@ def save_component(code_data, output_path=None, custom_name=None):
 
     # Determine output path
     if output_path:
-        file_path = output_path
+        # Convert to absolute path if relative
+        if not os.path.isabs(output_path):
+            file_path = os.path.abspath(os.path.join(project_root, output_path))
+        else:
+            file_path = output_path
     else:
-        # Default: src/components/sections/{filename}
-        sections_dir = "src/components/sections"
+        # Default: {project_root}/src/components/sections/{filename}
+        sections_dir = os.path.join(project_root, "src", "components", "sections")
         os.makedirs(sections_dir, exist_ok=True)
         file_path = os.path.join(sections_dir, filename)
 

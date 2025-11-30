@@ -8,7 +8,11 @@
 그리고 아래 프로세스대로 진행해라.
 
 1. 타겟 유저 선택
-2. 섹션 구성하기: Header, Footer, Hero, ...
+2. 섹션 구성하기: 주제에 따라 필요한 섹션을 구성한다.
+
+- saas/서비스: hero, features, how it works, ...
+- portfolio/agency: biography, ..., contact, ...
+
 3. 섹션 모두 구현하기
 
 - 모든 섹션은 monet으로 search 및 pull 해야만한다.
@@ -27,6 +31,18 @@
 
 모든 작업을 마친 뒤에 모든 컴포넌트들이 자연스럽게 어우러지도록 배경색/폰트 등을 조정하라.
 header, footer도 확인해야한다.
+
+## nanobanana mcp 호출 가이드
+
+- tool에 제공될 description은 반드시 다음 규칙을 따르도록 작성하세요.
+  - xml 문법으로 작성합니다.
+  - 다음 property를 가집니다.
+    - is_transparent_background: true/false
+    - summary: 해당 이미지에 대한 짧은 설명
+    - mood: 전반적인 디자인 컨셉 및 분위기
+    - background_summary: 생성할 이미지에 배경에 대한 짧은 설명
+    - primary_element: 생성할 이미지에서 가장 눈에 띄는 요소에 대한 설명. 위치, 방향, 자세한 묘사를 포함.
+    - etc_element: 생성할 이미지에서 primary를 제외한 다른 요소가 존재하는 경우에만 설명, 위치, 방향, 묘사를 기입.
 
 ---
 
