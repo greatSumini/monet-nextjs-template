@@ -1,32 +1,32 @@
-이 프로젝트를 아래 주어진 서비스에 대한 랜딩페이지로서 구성하라.
+이 프로젝트를 아래 주어진 요구사항에 대한 페이지로서 구성하라.
 
-먼저 컬러 시스템을 설정하라. 이 서비스의 accent 컬러를 '토스' 서비스와 유사한 파란 컬러로 삼을 것이다.
-60-30-10 규칙을 따르도록 팔레트를 설정하라.
+먼저 테마를 정한다. 사용자가 명시적으로 요청하지 않았다면 라이트 테마로 하고, 아니라면 라이트/다크중 적절한 것을 선택한다.
+그 다음으론 컬러 시스템을 설정하라. 눈에 띄는 accent 컬러를 정하고, 60-30-10 규칙을 따르도록 팔레트를 설정할 것이다.
+사용자가 요청하지 않았다면 절대 보라색/바이올렛을 선택하지 않는다.
+해당 요구사항과 관련된 유명한 웹사이트/서비스들을 컬러종류별로 조사한 뒤에, 가장 세련되고 예술적인, 감각적인 색상을 가진 서비스로 선택한다.
 
-그리고 디자인 규칙들(@.ruler/design.md)에 맞게 랜딩페이지를 구현하면 된다. 아래 프로세스를 참고하라.
+그리고 아래 프로세스대로 진행해라.
 
-- 타겟 유저 선택
-- 섹션 구성하기
-  - 무조건 포함
-    - Header
-    - Footer
-    - Hero
-    - Why XXX?
-    - CTA
-  - 이외에도 이 서비스를 고유하게 설명하는 특별한 섹션 2~3개 추가
-- 섹션 모두 구현하기
+1. 타겟 유저 선택
+2. 섹션 구성하기: Header, Footer, Hero, ...
+3. 섹션 모두 구현하기
 
-- 모든 섹션은 src/components/sections 경로에 구현하라.
-- monet-mcp를 사용해서 적합한 컴포넌트 탐색해 코드를 그대로 가져와라. 필요한 컴포넌트가 존재하지 않는 경우에만 직접 구현을 허용한다.
-- monet-mcp를 사용해 가져온 컴포넌트는 코드 상단에 적절히 표시해라.
-- 가져온 컴포넌트들을 문구/배치/shadow 등을 해당 서비스의 컨셉에 맞게 조금씩 수정하라.
-- 가져온 컴포넌트들의 문구/배경 등 색상을 현재 서비스 컬러시스템에 맞게 적절히 수정해라.
-- 섹션에 포함되는 모든 카피는 짧고 간결하지만 핵심을 잘 파악할 수 있게, 전문가로서 작성해야한다. monet-mcp를 사용해 가져온 컴포넌트의 원본 문구를 참고한다.
-- 모든 문구는 한글로 작성한다.
+- 모든 섹션은 monet으로 search 및 pull 해야만한다.
+- 반드시 사용된 폰트도 똑같이 가져와야한다.
+- 가져온 컴포넌트들의 문구/배경/아이콘 등 색상을 현재 서비스 컬러시스템에 맞게 적절히 수정해라. 특히 모든 문구/아이콘이 배경색과 충분히 대비되어 가독성이 좋은지 점검해야한다.
+- 되도록 여러 section에 유사한 스타일을 반복사용하지 않는다. 다양한 사례를 가져와서 조합해 사용한다.
+- 필요한 이미지 asset이 있다면, 해당 이미지를 ai로 생성하기위한 구체적인 프롬프트를 고안하고, 이를 nanobanana mcp로 호출해 `/public/registry/{NAME}` 폴더를 만들어 그 안에 저장하고 불러와 사용해주세요. 배경이 투명한가?를 프롬프트에 확실히 명시하세요. 일러스트인 경우, 그림체를 확실히 명시하세요.
+  - 이미지를 생성한 후에, 배경이 투명한 이미지라면 sharp mcp의 remove_background로 한번 더 배경을 제거하세요.
+- 섹션에 포함되는 모든 카피를 주제에 맞게 짧고 간결하지만 핵심을 잘 파악할 수 있게, 전문 카피라이터로서 작성해야한다. monet-mcp를 사용해 가져온 컴포넌트의 원본 문구를 참고한다.
+- 섹션에 포함된 그래픽/이미지 등도 주제에 맞게 수정한다.
+- 모든 문구는 영어로 작성한다.
+- serif 포인트가 필요하면 instrument serif 폰트를 사용한다.
+- hero에 header가 이미 포함돼있는지 점검하고, 그렇다면 layout.tsx에서 제거해라.
 
 사이트 메타데이터는 @src/config/site-data.json 를 옳은 값으로 수정하면 된다.
 
-lint, build 에러가 없음을 보장하라.
+모든 작업을 마친 뒤에 모든 컴포넌트들이 자연스럽게 어우러지도록 배경색/폰트 등을 조정하라.
+header, footer도 확인해야한다.
 
 ---
 
@@ -313,18 +313,3 @@ lint, build 에러가 없음을 보장하라.
 
   - “아이디어는 많은데, 기획 문서·태스크 분해·개발 연결까지 혼자 다 하기 벅찬”
     **솔로 개발자, 초기 스타트업 팀, 디자이너/기획자 출신 창업자**에게 특히 적합한 서비스로 보입니다.
-
----
-
-もし 싶으시면,
-
-- “내 프로젝트 아이디어”를 가지고 실제로 Vooster에 넣을 **샘플 PRD 답변 세트**를 같이 만들어볼 수도 있어요.
-- 그러면 바로 실사용 관점에서 “Vooster에 이렇게 던지면 잘 나온다” 식의 실전 가이드를 더 뽑아드릴게요.
-
-[1]: https://www.vooster.ai/ "Vooster | AI Product Manager"
-[2]: https://www.gpters.org/dev/post/plan-service-gpt-vooster-SEl09orsrgJPW9e "GPT, Vooster로 서비스 기획하고 4주 MVP 구현 계획 세우기"
-[3]: https://maily.so/josh/posts/w6ov65eyzk5 "월 8천만원을 벌던 개발자가 바이브코딩 도구를 만드는 이유"
-[4]: https://www.gpters.org/dev/post/create-alzalsen-prd-vooster-BrgC1pY9ayXjGTE "Vooster ai로 알잘딱깔센 PRD작성하기!"
-[5]: https://www.gpters.org/nocode/post/landing-page-projects-made-cZ59plnmfshMnA1?utm_source=chatgpt.com "Vooster AI와 Cursor로 만든 랜딩페이지 프로젝트, 어디서 ..."
-[6]: https://www.gpters.org/nocode/post/cursor-voosterro-imeil-tempeulris-wanjeon-jadonghwa-dojeongi-t6Cqu2FpUp8e4wu?utm_source=chatgpt.com "Cursor + Vooster로 이메일 템플릿 완전 자동화 도전기 🚀"
-[7]: https://www.npmjs.com/search?q=%EC%9C%A0%EB%A3%8C+%EB%A7%A4%ED%81%AC%EB%A1%9C%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8+vsa822.top+%EB%B0%B4%EB%93%9C+%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C+%EB%A7%88%EC%BC%80%ED%8C%85%EB%AA%AC%EC%8A%A4%ED%84%B0+%EC%B9%B4%EC%B9%B4%EC%98%A4%EC%8A%A4%ED%86%A0%EB%A6%AC+%EC%9E%90%EB%8F%99+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8+AzB&utm_source=chatgpt.com "유료 매크로프로그램 vsa822.top 밴드 다운로드 마케팅몬스터 ..."

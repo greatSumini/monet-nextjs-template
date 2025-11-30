@@ -17,18 +17,7 @@ const siteConfigSchema = z.object({
     pro: z.string().url(),
     team: z.string().url(),
   }),
-  stats: z.object({
-    figma: z.number(),
-    github: z.number(),
-    cli: z.number(),
-    total: z.string(),
-    updated: z.string(),
-    sections: z.number(),
-    illustrations: z.number(),
-    animations: z.number(),
-    appTemplates: z.number(),
-    websiteTemplates: z.number(),
-  }),
+  stats: z.object({}),
 });
 
 export type SiteConfig = z.infer<typeof siteConfigSchema>;
