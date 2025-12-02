@@ -3,8 +3,6 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Providers from "./providers";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import { getSiteConfig } from "@/config/site";
 
 const siteConfig = getSiteConfig();
@@ -82,9 +80,7 @@ export default function RootLayout({
       >
         <Providers>
           <div className="flex flex-col min-h-screen">
-            <Header />
             <main className="flex-1">{children}</main>
-            <Footer />
           </div>
         </Providers>
       </body>
